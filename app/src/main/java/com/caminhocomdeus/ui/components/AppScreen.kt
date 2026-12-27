@@ -1,0 +1,82 @@
+package com.caminhocomdeus.ui.components
+
+import androidx.compose.foundation.layout.*
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.*
+import androidx.compose.material3.*
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import com.caminhocomdeus.ui.components.*
+import com.caminhocomdeus.ui.theme.*
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.semantics.Role
+
+/** Base das telas: fundo, áreas seguras, cabeçalho e lista rolável. */
+@Composable
+fun AppScreen(
+    title: String,
+    subtitle: String? = null,
+    onBack: (() -> Unit)? = null,
+    actions: (@Composable RowScope.() -> Unit)? = null,
+    content: LazyListScope.() -> Unit,
+) {
+    Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+        Column(Modifier.safeDrawingPadding()) {
+            AppHeader(
+                title = title,
+                subtitle = subtitle,
+                leadingIcon = onBack?.let { back ->
+                    {
+                        IconButton(onClick = back) {
+                            AppIcon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Voltar")
+                        }
+                    }
+                },
+                trailingActions = actions,
+            )
+            LazyColumn(
+                contentPadding = PaddingValues(
+                    horizontal = Paddings.screenHorizontal,
+                    vertical = Paddings.screenVertical,
+                ),
+                verticalArrangement = Arrangement.spacedBy(Spacing.md),
+                content = content,
+            )
+        }
+    }
+}
+
+/** Cartão tocável. Com [selected] diferente de null, vira opção de escolha. */
+@Composable
+fun AppOptionCard(
+    title: String,
+    onClick: () -> Unit,
+    body: String? = null,
+    icon: ImageVector? = null,
+    selected: Boolean? = null,
+) {
+    val base = Modifier.fillMaxWidth().clip(CardShape)
+    AppCard(
+        modifier = if (selected == null) base.clickable(role = Role.Button, onClick = onClick)
+        else base.selectable(selected, role = Role.RadioButton, onClick = onClick),
+        variant = if (selected == true) AppCardVariant.Filled else AppCardVariant.Outlined,
+    ) {
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(Spacing.md),
+            verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
+        ) {
+            if (icon != null) AppIconBadge(icon)
+            Column(Modifier.weight(1f)) {
+                AppCardTitle(title)
+                if (body != null) AppCardBody(body)
+            }
+            if (selected == true) AppIcon(Icons.Filled.Check)
+        }
+    }
+}
