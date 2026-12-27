@@ -70,6 +70,33 @@ def limpar(texto: str) -> str:
     return texto.strip()
 
 
+def aplicar_correcoes(slug: str, lista_capitulos: list[dict]) -> None:
+    """Corrige apenas a numeração, sem alterar palavras do texto bíblico.
+
+    Na fonte f4 da BLIVRE (TR e N4) falta o marcador de Marcos 5:19: o texto
+    do versículo 19 vem incorporado ao 18. Aqui ele é separado no início de
+    "Porém Jesus não lhe permitiu", restaurando a numeração 18/19.
+    """
+    if slug != "marcos":
+        return
+    for capitulo in lista_capitulos:
+        if capitulo["numero"] != 5:
+            continue
+        versiculos = capitulo["versiculos"]
+        if any(v["numero"] == 19 for v in versiculos):
+            return
+        for indice, versiculo in enumerate(versiculos):
+            if versiculo["numero"] != 18:
+                continue
+            inicio = versiculo["texto"].find("Porém Jesus não lhe permitiu")
+            if inicio <= 0:
+                return
+            texto_19 = versiculo["texto"][inicio:].strip()
+            versiculo["texto"] = versiculo["texto"][:inicio].strip()
+            versiculos.insert(indice + 1, {"numero": 19, "texto": texto_19})
+            return
+
+
 def converter_livro(caminho: Path, slug: str, testamento: str, versao: str) -> dict:
     linhas = caminho.read_text(encoding="utf-8-sig").splitlines()
     meta: dict[str, str] = {}
@@ -184,6 +211,8 @@ def converter_livro(caminho: Path, slug: str, testamento: str, versao: str) -> d
             del capitulo["titulo"]
         for versiculo in capitulo["versiculos"]:
             versiculo["texto"] = limpar(versiculo["texto"])
+
+    aplicar_correcoes(slug, lista_capitulos)
 
     return {
         "livro": meta.get("name-short", slug),
