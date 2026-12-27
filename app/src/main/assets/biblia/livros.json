@@ -1,0 +1,877 @@
+{
+  "fonte": "Bíblia Livre (BLIVRE)",
+  "repositorioFonte": "https://github.com/blivre/BibliaLivre",
+  "versaoFonte": "2025.1.0 (janeiro de 2025)",
+  "licenca": "Creative Commons Atribuição 3.0 Brasil (CC BY 3.0 BR)",
+  "creditos": "Todas as Escrituras em português citadas são da Bíblia Livre (BLIVRE), Copyright © Diego Santos, Mario Sérgio, e Marco Teles, http://sites.google.com/site/biblialivre/ — versão 2025.1.0 (janeiro de 2025). Licença Creative Commons Atribuição 3.0 Brasil (http://creativecommons.org/licenses/by/3.0/br/). Reprodução permitida desde que devidamente mencionados fonte e autores.",
+  "versoes": [
+    {
+      "id": "tr",
+      "nome": "BLIVRE TR (Textus Receptus)"
+    },
+    {
+      "id": "n4",
+      "nome": "BLIVRE N4 (Nestle 1904)"
+    }
+  ],
+  "livros": [
+    {
+      "slug": "genesis",
+      "nome": "Gênesis",
+      "nomeLongo": "Gênesis",
+      "abreviacao": "Gn",
+      "codigo": "GEN",
+      "testamento": "Antigo Testamento",
+      "capitulos": 50,
+      "arquivos": {
+        "tr": "tr/genesis.json",
+        "n4": "n4/genesis.json"
+      }
+    },
+    {
+      "slug": "exodo",
+      "nome": "Êxodo",
+      "nomeLongo": "Livro do Êxodo",
+      "abreviacao": "Ex",
+      "codigo": "EXO",
+      "testamento": "Antigo Testamento",
+      "capitulos": 40,
+      "arquivos": {
+        "tr": "tr/exodo.json",
+        "n4": "n4/exodo.json"
+      }
+    },
+    {
+      "slug": "levitico",
+      "nome": "Levítico",
+      "nomeLongo": "Levítico",
+      "abreviacao": "Lv",
+      "codigo": "LEV",
+      "testamento": "Antigo Testamento",
+      "capitulos": 27,
+      "arquivos": {
+        "tr": "tr/levitico.json",
+        "n4": "n4/levitico.json"
+      }
+    },
+    {
+      "slug": "numeros",
+      "nome": "Números",
+      "nomeLongo": "Números",
+      "abreviacao": "Nm",
+      "codigo": "NUM",
+      "testamento": "Antigo Testamento",
+      "capitulos": 36,
+      "arquivos": {
+        "tr": "tr/numeros.json",
+        "n4": "n4/numeros.json"
+      }
+    },
+    {
+      "slug": "deuteronomio",
+      "nome": "Deuteronômio",
+      "nomeLongo": "Deuteronômio",
+      "abreviacao": "Dt",
+      "codigo": "DEU",
+      "testamento": "Antigo Testamento",
+      "capitulos": 34,
+      "arquivos": {
+        "tr": "tr/deuteronomio.json",
+        "n4": "n4/deuteronomio.json"
+      }
+    },
+    {
+      "slug": "josue",
+      "nome": "Josué",
+      "nomeLongo": "Livro de Josué",
+      "abreviacao": "Js",
+      "codigo": "JOS",
+      "testamento": "Antigo Testamento",
+      "capitulos": 24,
+      "arquivos": {
+        "tr": "tr/josue.json",
+        "n4": "n4/josue.json"
+      }
+    },
+    {
+      "slug": "juizes",
+      "nome": "Juízes",
+      "nomeLongo": "Livro dos Juízes",
+      "abreviacao": "Jz",
+      "codigo": "JDG",
+      "testamento": "Antigo Testamento",
+      "capitulos": 21,
+      "arquivos": {
+        "tr": "tr/juizes.json",
+        "n4": "n4/juizes.json"
+      }
+    },
+    {
+      "slug": "rute",
+      "nome": "Rute",
+      "nomeLongo": "Rute",
+      "abreviacao": "Rt",
+      "codigo": "RUT",
+      "testamento": "Antigo Testamento",
+      "capitulos": 4,
+      "arquivos": {
+        "tr": "tr/rute.json",
+        "n4": "n4/rute.json"
+      }
+    },
+    {
+      "slug": "1-samuel",
+      "nome": "1 Samuel",
+      "nomeLongo": "Primeiro Livro de Samuel",
+      "abreviacao": "1Sm",
+      "codigo": "1SA",
+      "testamento": "Antigo Testamento",
+      "capitulos": 31,
+      "arquivos": {
+        "tr": "tr/1-samuel.json",
+        "n4": "n4/1-samuel.json"
+      }
+    },
+    {
+      "slug": "2-samuel",
+      "nome": "2 Samuel",
+      "nomeLongo": "Segundo Livro de Samuel",
+      "abreviacao": "2Sm",
+      "codigo": "2SA",
+      "testamento": "Antigo Testamento",
+      "capitulos": 24,
+      "arquivos": {
+        "tr": "tr/2-samuel.json",
+        "n4": "n4/2-samuel.json"
+      }
+    },
+    {
+      "slug": "1-reis",
+      "nome": "1 Reis",
+      "nomeLongo": "Primeiro Livro dos Reis",
+      "abreviacao": "1Rs",
+      "codigo": "1KI",
+      "testamento": "Antigo Testamento",
+      "capitulos": 22,
+      "arquivos": {
+        "tr": "tr/1-reis.json",
+        "n4": "n4/1-reis.json"
+      }
+    },
+    {
+      "slug": "2-reis",
+      "nome": "2 Reis",
+      "nomeLongo": "Segundo Livro dos Reis",
+      "abreviacao": "2Rs",
+      "codigo": "2KI",
+      "testamento": "Antigo Testamento",
+      "capitulos": 25,
+      "arquivos": {
+        "tr": "tr/2-reis.json",
+        "n4": "n4/2-reis.json"
+      }
+    },
+    {
+      "slug": "1-cronicas",
+      "nome": "1 Crônicas",
+      "nomeLongo": "Primeiro Livro de Crônicas",
+      "abreviacao": "1Cr",
+      "codigo": "1CH",
+      "testamento": "Antigo Testamento",
+      "capitulos": 29,
+      "arquivos": {
+        "tr": "tr/1-cronicas.json",
+        "n4": "n4/1-cronicas.json"
+      }
+    },
+    {
+      "slug": "2-cronicas",
+      "nome": "2 Crônicas",
+      "nomeLongo": "Segundo Livro de Crônicas",
+      "abreviacao": "2Cr",
+      "codigo": "2CH",
+      "testamento": "Antigo Testamento",
+      "capitulos": 36,
+      "arquivos": {
+        "tr": "tr/2-cronicas.json",
+        "n4": "n4/2-cronicas.json"
+      }
+    },
+    {
+      "slug": "esdras",
+      "nome": "Esdras",
+      "nomeLongo": "Esdras",
+      "abreviacao": "Esd",
+      "codigo": "EZR",
+      "testamento": "Antigo Testamento",
+      "capitulos": 10,
+      "arquivos": {
+        "tr": "tr/esdras.json",
+        "n4": "n4/esdras.json"
+      }
+    },
+    {
+      "slug": "neemias",
+      "nome": "Neemias",
+      "nomeLongo": "Neemias",
+      "abreviacao": "Ne",
+      "codigo": "NEH",
+      "testamento": "Antigo Testamento",
+      "capitulos": 13,
+      "arquivos": {
+        "tr": "tr/neemias.json",
+        "n4": "n4/neemias.json"
+      }
+    },
+    {
+      "slug": "ester",
+      "nome": "Ester",
+      "nomeLongo": "Ester",
+      "abreviacao": "Est",
+      "codigo": "EST",
+      "testamento": "Antigo Testamento",
+      "capitulos": 10,
+      "arquivos": {
+        "tr": "tr/ester.json",
+        "n4": "n4/ester.json"
+      }
+    },
+    {
+      "slug": "jo",
+      "nome": "Jó",
+      "nomeLongo": "Jó",
+      "abreviacao": "Jo",
+      "codigo": "JOB",
+      "testamento": "Antigo Testamento",
+      "capitulos": 42,
+      "arquivos": {
+        "tr": "tr/jo.json",
+        "n4": "n4/jo.json"
+      }
+    },
+    {
+      "slug": "salmos",
+      "nome": "Salmos",
+      "nomeLongo": "Livro dos Salmos",
+      "abreviacao": "Sl",
+      "codigo": "PSA",
+      "testamento": "Antigo Testamento",
+      "capitulos": 150,
+      "arquivos": {
+        "tr": "tr/salmos.json",
+        "n4": "n4/salmos.json"
+      }
+    },
+    {
+      "slug": "proverbios",
+      "nome": "Provérbios",
+      "nomeLongo": "Provérbios de Salomão",
+      "abreviacao": "Prv",
+      "codigo": "PRO",
+      "testamento": "Antigo Testamento",
+      "capitulos": 31,
+      "arquivos": {
+        "tr": "tr/proverbios.json",
+        "n4": "n4/proverbios.json"
+      }
+    },
+    {
+      "slug": "eclesiastes",
+      "nome": "Eclesiastes",
+      "nomeLongo": "Livro do Eclesiastes ou Pregador",
+      "abreviacao": "Ec",
+      "codigo": "ECC",
+      "testamento": "Antigo Testamento",
+      "capitulos": 12,
+      "arquivos": {
+        "tr": "tr/eclesiastes.json",
+        "n4": "n4/eclesiastes.json"
+      }
+    },
+    {
+      "slug": "cantares",
+      "nome": "Cantares",
+      "nomeLongo": "Cantares de Salomão",
+      "abreviacao": "Ct",
+      "codigo": "SNG",
+      "testamento": "Antigo Testamento",
+      "capitulos": 8,
+      "arquivos": {
+        "tr": "tr/cantares.json",
+        "n4": "n4/cantares.json"
+      }
+    },
+    {
+      "slug": "isaias",
+      "nome": "Isaías",
+      "nomeLongo": "Isaías",
+      "abreviacao": "Is",
+      "codigo": "ISA",
+      "testamento": "Antigo Testamento",
+      "capitulos": 66,
+      "arquivos": {
+        "tr": "tr/isaias.json",
+        "n4": "n4/isaias.json"
+      }
+    },
+    {
+      "slug": "jeremias",
+      "nome": "Jeremias",
+      "nomeLongo": "Jeremias",
+      "abreviacao": "Jr",
+      "codigo": "JER",
+      "testamento": "Antigo Testamento",
+      "capitulos": 52,
+      "arquivos": {
+        "tr": "tr/jeremias.json",
+        "n4": "n4/jeremias.json"
+      }
+    },
+    {
+      "slug": "lamentacoes",
+      "nome": "Lamentações",
+      "nomeLongo": "Lamentações de Jeremias",
+      "abreviacao": "Lm",
+      "codigo": "LAM",
+      "testamento": "Antigo Testamento",
+      "capitulos": 5,
+      "arquivos": {
+        "tr": "tr/lamentacoes.json",
+        "n4": "n4/lamentacoes.json"
+      }
+    },
+    {
+      "slug": "ezequiel",
+      "nome": "Ezequiel",
+      "nomeLongo": "Ezequiel",
+      "abreviacao": "Ez",
+      "codigo": "EZK",
+      "testamento": "Antigo Testamento",
+      "capitulos": 48,
+      "arquivos": {
+        "tr": "tr/ezequiel.json",
+        "n4": "n4/ezequiel.json"
+      }
+    },
+    {
+      "slug": "daniel",
+      "nome": "Daniel",
+      "nomeLongo": "Daniel",
+      "abreviacao": "Dn",
+      "codigo": "DAN",
+      "testamento": "Antigo Testamento",
+      "capitulos": 12,
+      "arquivos": {
+        "tr": "tr/daniel.json",
+        "n4": "n4/daniel.json"
+      }
+    },
+    {
+      "slug": "oseias",
+      "nome": "Oseias",
+      "nomeLongo": "Oseias",
+      "abreviacao": "Os",
+      "codigo": "HOS",
+      "testamento": "Antigo Testamento",
+      "capitulos": 14,
+      "arquivos": {
+        "tr": "tr/oseias.json",
+        "n4": "n4/oseias.json"
+      }
+    },
+    {
+      "slug": "joel",
+      "nome": "Joel",
+      "nomeLongo": "Joel",
+      "abreviacao": "Joel",
+      "codigo": "JOL",
+      "testamento": "Antigo Testamento",
+      "capitulos": 3,
+      "arquivos": {
+        "tr": "tr/joel.json",
+        "n4": "n4/joel.json"
+      }
+    },
+    {
+      "slug": "amos",
+      "nome": "Amós",
+      "nomeLongo": "Amós",
+      "abreviacao": "Am",
+      "codigo": "AMO",
+      "testamento": "Antigo Testamento",
+      "capitulos": 9,
+      "arquivos": {
+        "tr": "tr/amos.json",
+        "n4": "n4/amos.json"
+      }
+    },
+    {
+      "slug": "obadias",
+      "nome": "Obadias",
+      "nomeLongo": "Obadias",
+      "abreviacao": "Ob",
+      "codigo": "OBA",
+      "testamento": "Antigo Testamento",
+      "capitulos": 1,
+      "arquivos": {
+        "tr": "tr/obadias.json",
+        "n4": "n4/obadias.json"
+      }
+    },
+    {
+      "slug": "jonas",
+      "nome": "Jonas",
+      "nomeLongo": "Jonas",
+      "abreviacao": "Jn",
+      "codigo": "JON",
+      "testamento": "Antigo Testamento",
+      "capitulos": 4,
+      "arquivos": {
+        "tr": "tr/jonas.json",
+        "n4": "n4/jonas.json"
+      }
+    },
+    {
+      "slug": "miqueias",
+      "nome": "Miqueias",
+      "nomeLongo": "Miqueias",
+      "abreviacao": "Mq",
+      "codigo": "MIC",
+      "testamento": "Antigo Testamento",
+      "capitulos": 7,
+      "arquivos": {
+        "tr": "tr/miqueias.json",
+        "n4": "n4/miqueias.json"
+      }
+    },
+    {
+      "slug": "naum",
+      "nome": "Naum",
+      "nomeLongo": "Naum",
+      "abreviacao": "Na",
+      "codigo": "NAM",
+      "testamento": "Antigo Testamento",
+      "capitulos": 3,
+      "arquivos": {
+        "tr": "tr/naum.json",
+        "n4": "n4/naum.json"
+      }
+    },
+    {
+      "slug": "habacuque",
+      "nome": "Habacuque",
+      "nomeLongo": "Habacuque",
+      "abreviacao": "Hab",
+      "codigo": "HAB",
+      "testamento": "Antigo Testamento",
+      "capitulos": 3,
+      "arquivos": {
+        "tr": "tr/habacuque.json",
+        "n4": "n4/habacuque.json"
+      }
+    },
+    {
+      "slug": "sofonias",
+      "nome": "Sofonias",
+      "nomeLongo": "Sofonias",
+      "abreviacao": "Sf",
+      "codigo": "ZEP",
+      "testamento": "Antigo Testamento",
+      "capitulos": 3,
+      "arquivos": {
+        "tr": "tr/sofonias.json",
+        "n4": "n4/sofonias.json"
+      }
+    },
+    {
+      "slug": "ageu",
+      "nome": "Ageu",
+      "nomeLongo": "Ageu",
+      "abreviacao": "Ag",
+      "codigo": "HAG",
+      "testamento": "Antigo Testamento",
+      "capitulos": 2,
+      "arquivos": {
+        "tr": "tr/ageu.json",
+        "n4": "n4/ageu.json"
+      }
+    },
+    {
+      "slug": "zacarias",
+      "nome": "Zacarias",
+      "nomeLongo": "Zacarias",
+      "abreviacao": "Zc",
+      "codigo": "ZEC",
+      "testamento": "Antigo Testamento",
+      "capitulos": 14,
+      "arquivos": {
+        "tr": "tr/zacarias.json",
+        "n4": "n4/zacarias.json"
+      }
+    },
+    {
+      "slug": "malaquias",
+      "nome": "Malaquias",
+      "nomeLongo": "Malaquias",
+      "abreviacao": "Ml",
+      "codigo": "MAL",
+      "testamento": "Antigo Testamento",
+      "capitulos": 4,
+      "arquivos": {
+        "tr": "tr/malaquias.json",
+        "n4": "n4/malaquias.json"
+      }
+    },
+    {
+      "slug": "mateus",
+      "nome": "Mateus",
+      "nomeLongo": "Evangelho Segundo Mateus",
+      "abreviacao": "Mt",
+      "codigo": "MAT",
+      "testamento": "Novo Testamento",
+      "capitulos": 28,
+      "arquivos": {
+        "tr": "tr/mateus.json",
+        "n4": "n4/mateus.json"
+      }
+    },
+    {
+      "slug": "marcos",
+      "nome": "Marcos",
+      "nomeLongo": "Evangelho Segundo Marcos",
+      "abreviacao": "Mc",
+      "codigo": "MRK",
+      "testamento": "Novo Testamento",
+      "capitulos": 16,
+      "arquivos": {
+        "tr": "tr/marcos.json",
+        "n4": "n4/marcos.json"
+      }
+    },
+    {
+      "slug": "lucas",
+      "nome": "Lucas",
+      "nomeLongo": "Evangelho Segundo Lucas",
+      "abreviacao": "Lc",
+      "codigo": "LUK",
+      "testamento": "Novo Testamento",
+      "capitulos": 24,
+      "arquivos": {
+        "tr": "tr/lucas.json",
+        "n4": "n4/lucas.json"
+      }
+    },
+    {
+      "slug": "joao",
+      "nome": "João",
+      "nomeLongo": "Evangelho Segundo João",
+      "abreviacao": "Joao",
+      "codigo": "JHN",
+      "testamento": "Novo Testamento",
+      "capitulos": 21,
+      "arquivos": {
+        "tr": "tr/joao.json",
+        "n4": "n4/joao.json"
+      }
+    },
+    {
+      "slug": "atos",
+      "nome": "Atos",
+      "nomeLongo": "Atos dos Apóstolos",
+      "abreviacao": "At",
+      "codigo": "ACT",
+      "testamento": "Novo Testamento",
+      "capitulos": 28,
+      "arquivos": {
+        "tr": "tr/atos.json",
+        "n4": "n4/atos.json"
+      }
+    },
+    {
+      "slug": "romanos",
+      "nome": "Romanos",
+      "nomeLongo": "Carta de Paulo aos Romanos",
+      "abreviacao": "Rm",
+      "codigo": "ROM",
+      "testamento": "Novo Testamento",
+      "capitulos": 16,
+      "arquivos": {
+        "tr": "tr/romanos.json",
+        "n4": "n4/romanos.json"
+      }
+    },
+    {
+      "slug": "1-corintios",
+      "nome": "1 Coríntios",
+      "nomeLongo": "Primeira Carta de Paulo aos Coríntios",
+      "abreviacao": "1Co",
+      "codigo": "1CO",
+      "testamento": "Novo Testamento",
+      "capitulos": 16,
+      "arquivos": {
+        "tr": "tr/1-corintios.json",
+        "n4": "n4/1-corintios.json"
+      }
+    },
+    {
+      "slug": "2-corintios",
+      "nome": "2 Coríntios",
+      "nomeLongo": "Segunda Carta de Paulo aos Coríntios",
+      "abreviacao": "2Co",
+      "codigo": "2CO",
+      "testamento": "Novo Testamento",
+      "capitulos": 13,
+      "arquivos": {
+        "tr": "tr/2-corintios.json",
+        "n4": "n4/2-corintios.json"
+      }
+    },
+    {
+      "slug": "galatas",
+      "nome": "Gálatas",
+      "nomeLongo": "Carta de Paulo aos Gálatas",
+      "abreviacao": "Gl",
+      "codigo": "GAL",
+      "testamento": "Novo Testamento",
+      "capitulos": 6,
+      "arquivos": {
+        "tr": "tr/galatas.json",
+        "n4": "n4/galatas.json"
+      }
+    },
+    {
+      "slug": "efesios",
+      "nome": "Efésios",
+      "nomeLongo": "Carta de Paulo aos Efésios",
+      "abreviacao": "Ef",
+      "codigo": "EPH",
+      "testamento": "Novo Testamento",
+      "capitulos": 6,
+      "arquivos": {
+        "tr": "tr/efesios.json",
+        "n4": "n4/efesios.json"
+      }
+    },
+    {
+      "slug": "filipenses",
+      "nome": "Filipenses",
+      "nomeLongo": "Carta de Paulo aos Filipenses",
+      "abreviacao": "Fp",
+      "codigo": "PHP",
+      "testamento": "Novo Testamento",
+      "capitulos": 4,
+      "arquivos": {
+        "tr": "tr/filipenses.json",
+        "n4": "n4/filipenses.json"
+      }
+    },
+    {
+      "slug": "colossenses",
+      "nome": "Colossenses",
+      "nomeLongo": "Carta de Paulo aos Colossenses",
+      "abreviacao": "Cl",
+      "codigo": "COL",
+      "testamento": "Novo Testamento",
+      "capitulos": 4,
+      "arquivos": {
+        "tr": "tr/colossenses.json",
+        "n4": "n4/colossenses.json"
+      }
+    },
+    {
+      "slug": "1-tessalonicenses",
+      "nome": "1 Tessalonicenses",
+      "nomeLongo": "Primeira Carta de Paulo aos Tessalonicenses",
+      "abreviacao": "1Ts",
+      "codigo": "1TH",
+      "testamento": "Novo Testamento",
+      "capitulos": 5,
+      "arquivos": {
+        "tr": "tr/1-tessalonicenses.json",
+        "n4": "n4/1-tessalonicenses.json"
+      }
+    },
+    {
+      "slug": "2-tessalonicenses",
+      "nome": "2 Tessalonicenses",
+      "nomeLongo": "Segunda Carta de Paulo aos Tessalonicenses",
+      "abreviacao": "2Ts",
+      "codigo": "2TH",
+      "testamento": "Novo Testamento",
+      "capitulos": 3,
+      "arquivos": {
+        "tr": "tr/2-tessalonicenses.json",
+        "n4": "n4/2-tessalonicenses.json"
+      }
+    },
+    {
+      "slug": "1-timoteo",
+      "nome": "1 Timóteo",
+      "nomeLongo": "Primeira Carta de Paulo a Timóteo",
+      "abreviacao": "1Tm",
+      "codigo": "1TI",
+      "testamento": "Novo Testamento",
+      "capitulos": 6,
+      "arquivos": {
+        "tr": "tr/1-timoteo.json",
+        "n4": "n4/1-timoteo.json"
+      }
+    },
+    {
+      "slug": "2-timoteo",
+      "nome": "2 Timóteo",
+      "nomeLongo": "Segunda Carta de Paulo a Timóteo",
+      "abreviacao": "2Tm",
+      "codigo": "2TI",
+      "testamento": "Novo Testamento",
+      "capitulos": 4,
+      "arquivos": {
+        "tr": "tr/2-timoteo.json",
+        "n4": "n4/2-timoteo.json"
+      }
+    },
+    {
+      "slug": "tito",
+      "nome": "Tito",
+      "nomeLongo": "Carta de Paulo a Tito",
+      "abreviacao": "Tt",
+      "codigo": "TIT",
+      "testamento": "Novo Testamento",
+      "capitulos": 3,
+      "arquivos": {
+        "tr": "tr/tito.json",
+        "n4": "n4/tito.json"
+      }
+    },
+    {
+      "slug": "filemom",
+      "nome": "Filemom",
+      "nomeLongo": "Carta de Paulo a Filemom",
+      "abreviacao": "Flm",
+      "codigo": "PHM",
+      "testamento": "Novo Testamento",
+      "capitulos": 1,
+      "arquivos": {
+        "tr": "tr/filemom.json",
+        "n4": "n4/filemom.json"
+      }
+    },
+    {
+      "slug": "hebreus",
+      "nome": "Hebreus",
+      "nomeLongo": "Carta aos Hebreus",
+      "abreviacao": "Hb",
+      "codigo": "HEB",
+      "testamento": "Novo Testamento",
+      "capitulos": 13,
+      "arquivos": {
+        "tr": "tr/hebreus.json",
+        "n4": "n4/hebreus.json"
+      }
+    },
+    {
+      "slug": "tiago",
+      "nome": "Tiago",
+      "nomeLongo": "Carta Universal de Tiago",
+      "abreviacao": "Tg",
+      "codigo": "JAS",
+      "testamento": "Novo Testamento",
+      "capitulos": 5,
+      "arquivos": {
+        "tr": "tr/tiago.json",
+        "n4": "n4/tiago.json"
+      }
+    },
+    {
+      "slug": "1-pedro",
+      "nome": "1 Pedro",
+      "nomeLongo": "Primeira Carta Universal de Pedro",
+      "abreviacao": "1Pd",
+      "codigo": "1PE",
+      "testamento": "Novo Testamento",
+      "capitulos": 5,
+      "arquivos": {
+        "tr": "tr/1-pedro.json",
+        "n4": "n4/1-pedro.json"
+      }
+    },
+    {
+      "slug": "2-pedro",
+      "nome": "2 Pedro",
+      "nomeLongo": "Segunda Carta Universal de Pedro",
+      "abreviacao": "2Pd",
+      "codigo": "2PE",
+      "testamento": "Novo Testamento",
+      "capitulos": 3,
+      "arquivos": {
+        "tr": "tr/2-pedro.json",
+        "n4": "n4/2-pedro.json"
+      }
+    },
+    {
+      "slug": "1-joao",
+      "nome": "1 João",
+      "nomeLongo": "Primeira Carta Universal de João",
+      "abreviacao": "1Joao",
+      "codigo": "1JN",
+      "testamento": "Novo Testamento",
+      "capitulos": 5,
+      "arquivos": {
+        "tr": "tr/1-joao.json",
+        "n4": "n4/1-joao.json"
+      }
+    },
+    {
+      "slug": "2-joao",
+      "nome": "2 João",
+      "nomeLongo": "Segunda Carta de João",
+      "abreviacao": "2Joao",
+      "codigo": "2JN",
+      "testamento": "Novo Testamento",
+      "capitulos": 1,
+      "arquivos": {
+        "tr": "tr/2-joao.json",
+        "n4": "n4/2-joao.json"
+      }
+    },
+    {
+      "slug": "3-joao",
+      "nome": "3 João",
+      "nomeLongo": "Terceira Carta de João",
+      "abreviacao": "3Joao",
+      "codigo": "3JN",
+      "testamento": "Novo Testamento",
+      "capitulos": 1,
+      "arquivos": {
+        "tr": "tr/3-joao.json",
+        "n4": "n4/3-joao.json"
+      }
+    },
+    {
+      "slug": "judas",
+      "nome": "Judas",
+      "nomeLongo": "Carta Universal de Judas",
+      "abreviacao": "Jd",
+      "codigo": "JUD",
+      "testamento": "Novo Testamento",
+      "capitulos": 1,
+      "arquivos": {
+        "tr": "tr/judas.json",
+        "n4": "n4/judas.json"
+      }
+    },
+    {
+      "slug": "apocalipse",
+      "nome": "Apocalipse",
+      "nomeLongo": "Apocalipse de João",
+      "abreviacao": "Ap",
+      "codigo": "REV",
+      "testamento": "Novo Testamento",
+      "capitulos": 22,
+      "arquivos": {
+        "tr": "tr/apocalipse.json",
+        "n4": "n4/apocalipse.json"
+      }
+    }
+  ]
+}
