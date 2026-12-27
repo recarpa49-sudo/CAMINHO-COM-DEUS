@@ -1,0 +1,592 @@
+{
+ "fonte": "Bíblia Sagrada — Tradução do Pe. Manuel de Matos Soares",
+ "repositorioFonte": "https://github.com/bibliacatolica/biblia",
+ "licenca": "Domínio público / CC0 1.0",
+ "creditos": "Texto bíblico na tradução de domínio público do Pe. Manuel de Matos Soares (1878-1955), a partir da Vulgata Latina. Edição digital: bibliacatolica/biblia (CC0 1.0).",
+ "livros": [
+  {
+   "slug": "genesis",
+   "nome": "Gênesis",
+   "abreviacao": "Gn",
+   "codigo": "GEN",
+   "testamento": "Antigo Testamento",
+   "capitulos": 50
+  },
+  {
+   "slug": "exodo",
+   "nome": "Êxodo",
+   "abreviacao": "Ex",
+   "codigo": "EXO",
+   "testamento": "Antigo Testamento",
+   "capitulos": 40
+  },
+  {
+   "slug": "levitico",
+   "nome": "Levítico",
+   "abreviacao": "Lv",
+   "codigo": "LEV",
+   "testamento": "Antigo Testamento",
+   "capitulos": 27
+  },
+  {
+   "slug": "numeros",
+   "nome": "Números",
+   "abreviacao": "Nm",
+   "codigo": "NUM",
+   "testamento": "Antigo Testamento",
+   "capitulos": 36
+  },
+  {
+   "slug": "deuteronomio",
+   "nome": "Deuteronômio",
+   "abreviacao": "Dt",
+   "codigo": "DEU",
+   "testamento": "Antigo Testamento",
+   "capitulos": 34
+  },
+  {
+   "slug": "josue",
+   "nome": "Josué",
+   "abreviacao": "Js",
+   "codigo": "JOS",
+   "testamento": "Antigo Testamento",
+   "capitulos": 24
+  },
+  {
+   "slug": "juizes",
+   "nome": "Juízes",
+   "abreviacao": "Jz",
+   "codigo": "JDG",
+   "testamento": "Antigo Testamento",
+   "capitulos": 21
+  },
+  {
+   "slug": "rute",
+   "nome": "Rute",
+   "abreviacao": "Rt",
+   "codigo": "RUT",
+   "testamento": "Antigo Testamento",
+   "capitulos": 4
+  },
+  {
+   "slug": "1-samuel",
+   "nome": "1 Samuel",
+   "abreviacao": "1Sm",
+   "codigo": "1SA",
+   "testamento": "Antigo Testamento",
+   "capitulos": 31
+  },
+  {
+   "slug": "2-samuel",
+   "nome": "2 Samuel",
+   "abreviacao": "2Sm",
+   "codigo": "2SA",
+   "testamento": "Antigo Testamento",
+   "capitulos": 24
+  },
+  {
+   "slug": "1-reis",
+   "nome": "1 Reis",
+   "abreviacao": "1Rs",
+   "codigo": "1KI",
+   "testamento": "Antigo Testamento",
+   "capitulos": 22
+  },
+  {
+   "slug": "2-reis",
+   "nome": "2 Reis",
+   "abreviacao": "2Rs",
+   "codigo": "2KI",
+   "testamento": "Antigo Testamento",
+   "capitulos": 25
+  },
+  {
+   "slug": "1-cronicas",
+   "nome": "1 Crônicas",
+   "abreviacao": "1Cr",
+   "codigo": "1CH",
+   "testamento": "Antigo Testamento",
+   "capitulos": 29
+  },
+  {
+   "slug": "2-cronicas",
+   "nome": "2 Crônicas",
+   "abreviacao": "2Cr",
+   "codigo": "2CH",
+   "testamento": "Antigo Testamento",
+   "capitulos": 36
+  },
+  {
+   "slug": "esdras",
+   "nome": "Esdras",
+   "abreviacao": "Esd",
+   "codigo": "EZR",
+   "testamento": "Antigo Testamento",
+   "capitulos": 10
+  },
+  {
+   "slug": "neemias",
+   "nome": "Neemias",
+   "abreviacao": "Ne",
+   "codigo": "NEH",
+   "testamento": "Antigo Testamento",
+   "capitulos": 13
+  },
+  {
+   "slug": "tobias",
+   "nome": "Tobias",
+   "abreviacao": "Tb",
+   "codigo": "TOB",
+   "testamento": "Antigo Testamento",
+   "capitulos": 14
+  },
+  {
+   "slug": "judite",
+   "nome": "Judite",
+   "abreviacao": "Jt",
+   "codigo": "JDT",
+   "testamento": "Antigo Testamento",
+   "capitulos": 16
+  },
+  {
+   "slug": "ester",
+   "nome": "Ester",
+   "abreviacao": "Est",
+   "codigo": "EST",
+   "testamento": "Antigo Testamento",
+   "capitulos": 16
+  },
+  {
+   "slug": "1-macabeus",
+   "nome": "1 Macabeus",
+   "abreviacao": "1Mc",
+   "codigo": "1MA",
+   "testamento": "Antigo Testamento",
+   "capitulos": 16
+  },
+  {
+   "slug": "2-macabeus",
+   "nome": "2 Macabeus",
+   "abreviacao": "2Mc",
+   "codigo": "2MA",
+   "testamento": "Antigo Testamento",
+   "capitulos": 15
+  },
+  {
+   "slug": "jo",
+   "nome": "Jó",
+   "abreviacao": "Jó",
+   "codigo": "JOB",
+   "testamento": "Antigo Testamento",
+   "capitulos": 42
+  },
+  {
+   "slug": "salmos",
+   "nome": "Salmos",
+   "abreviacao": "Sl",
+   "codigo": "PSA",
+   "testamento": "Antigo Testamento",
+   "capitulos": 150
+  },
+  {
+   "slug": "proverbios",
+   "nome": "Provérbios",
+   "abreviacao": "Pr",
+   "codigo": "PRO",
+   "testamento": "Antigo Testamento",
+   "capitulos": 31
+  },
+  {
+   "slug": "eclesiastes",
+   "nome": "Eclesiastes",
+   "abreviacao": "Ecl",
+   "codigo": "ECC",
+   "testamento": "Antigo Testamento",
+   "capitulos": 12
+  },
+  {
+   "slug": "cantico-dos-canticos",
+   "nome": "Cântico dos Cânticos",
+   "abreviacao": "Ct",
+   "codigo": "SNG",
+   "testamento": "Antigo Testamento",
+   "capitulos": 8
+  },
+  {
+   "slug": "sabedoria",
+   "nome": "Sabedoria",
+   "abreviacao": "Sb",
+   "codigo": "WIS",
+   "testamento": "Antigo Testamento",
+   "capitulos": 19
+  },
+  {
+   "slug": "eclesiastico",
+   "nome": "Eclesiástico",
+   "abreviacao": "Eclo",
+   "codigo": "SIR",
+   "testamento": "Antigo Testamento",
+   "capitulos": 51
+  },
+  {
+   "slug": "isaias",
+   "nome": "Isaías",
+   "abreviacao": "Is",
+   "codigo": "ISA",
+   "testamento": "Antigo Testamento",
+   "capitulos": 66
+  },
+  {
+   "slug": "jeremias",
+   "nome": "Jeremias",
+   "abreviacao": "Jr",
+   "codigo": "JER",
+   "testamento": "Antigo Testamento",
+   "capitulos": 52
+  },
+  {
+   "slug": "lamentacoes",
+   "nome": "Lamentações",
+   "abreviacao": "Lm",
+   "codigo": "LAM",
+   "testamento": "Antigo Testamento",
+   "capitulos": 5
+  },
+  {
+   "slug": "baruc",
+   "nome": "Baruc",
+   "abreviacao": "Br",
+   "codigo": "BAR",
+   "testamento": "Antigo Testamento",
+   "capitulos": 6
+  },
+  {
+   "slug": "ezequiel",
+   "nome": "Ezequiel",
+   "abreviacao": "Ez",
+   "codigo": "EZE",
+   "testamento": "Antigo Testamento",
+   "capitulos": 48
+  },
+  {
+   "slug": "daniel",
+   "nome": "Daniel",
+   "abreviacao": "Dn",
+   "codigo": "DAN",
+   "testamento": "Antigo Testamento",
+   "capitulos": 14
+  },
+  {
+   "slug": "oseias",
+   "nome": "Oseias",
+   "abreviacao": "Os",
+   "codigo": "HOS",
+   "testamento": "Antigo Testamento",
+   "capitulos": 14
+  },
+  {
+   "slug": "joel",
+   "nome": "Joel",
+   "abreviacao": "Jl",
+   "codigo": "JOE",
+   "testamento": "Antigo Testamento",
+   "capitulos": 3
+  },
+  {
+   "slug": "amos",
+   "nome": "Amós",
+   "abreviacao": "Am",
+   "codigo": "AMO",
+   "testamento": "Antigo Testamento",
+   "capitulos": 9
+  },
+  {
+   "slug": "abdias",
+   "nome": "Abdias",
+   "abreviacao": "Ab",
+   "codigo": "OBA",
+   "testamento": "Antigo Testamento",
+   "capitulos": 1
+  },
+  {
+   "slug": "jonas",
+   "nome": "Jonas",
+   "abreviacao": "Jn",
+   "codigo": "JON",
+   "testamento": "Antigo Testamento",
+   "capitulos": 4
+  },
+  {
+   "slug": "miqueias",
+   "nome": "Miqueias",
+   "abreviacao": "Mq",
+   "codigo": "MIC",
+   "testamento": "Antigo Testamento",
+   "capitulos": 7
+  },
+  {
+   "slug": "naum",
+   "nome": "Naum",
+   "abreviacao": "Na",
+   "codigo": "NAH",
+   "testamento": "Antigo Testamento",
+   "capitulos": 3
+  },
+  {
+   "slug": "habacuc",
+   "nome": "Habacuc",
+   "abreviacao": "Hab",
+   "codigo": "HAB",
+   "testamento": "Antigo Testamento",
+   "capitulos": 3
+  },
+  {
+   "slug": "sofonias",
+   "nome": "Sofonias",
+   "abreviacao": "Sf",
+   "codigo": "ZEP",
+   "testamento": "Antigo Testamento",
+   "capitulos": 3
+  },
+  {
+   "slug": "ageu",
+   "nome": "Ageu",
+   "abreviacao": "Ag",
+   "codigo": "HAG",
+   "testamento": "Antigo Testamento",
+   "capitulos": 2
+  },
+  {
+   "slug": "zacarias",
+   "nome": "Zacarias",
+   "abreviacao": "Zc",
+   "codigo": "ZEC",
+   "testamento": "Antigo Testamento",
+   "capitulos": 14
+  },
+  {
+   "slug": "malaquias",
+   "nome": "Malaquias",
+   "abreviacao": "Ml",
+   "codigo": "MAL",
+   "testamento": "Antigo Testamento",
+   "capitulos": 4
+  },
+  {
+   "slug": "mateus",
+   "nome": "Mateus",
+   "abreviacao": "Mt",
+   "codigo": "MAT",
+   "testamento": "Novo Testamento",
+   "capitulos": 28
+  },
+  {
+   "slug": "marcos",
+   "nome": "Marcos",
+   "abreviacao": "Mc",
+   "codigo": "MRK",
+   "testamento": "Novo Testamento",
+   "capitulos": 16
+  },
+  {
+   "slug": "lucas",
+   "nome": "Lucas",
+   "abreviacao": "Lc",
+   "codigo": "LUK",
+   "testamento": "Novo Testamento",
+   "capitulos": 24
+  },
+  {
+   "slug": "joao",
+   "nome": "João",
+   "abreviacao": "Jo",
+   "codigo": "JHN",
+   "testamento": "Novo Testamento",
+   "capitulos": 21
+  },
+  {
+   "slug": "atos-dos-apostolos",
+   "nome": "Atos dos Apóstolos",
+   "abreviacao": "At",
+   "codigo": "ACT",
+   "testamento": "Novo Testamento",
+   "capitulos": 28
+  },
+  {
+   "slug": "romanos",
+   "nome": "Romanos",
+   "abreviacao": "Rm",
+   "codigo": "ROM",
+   "testamento": "Novo Testamento",
+   "capitulos": 16
+  },
+  {
+   "slug": "1-corintios",
+   "nome": "1 Coríntios",
+   "abreviacao": "1Cor",
+   "codigo": "1CO",
+   "testamento": "Novo Testamento",
+   "capitulos": 16
+  },
+  {
+   "slug": "2-corintios",
+   "nome": "2 Coríntios",
+   "abreviacao": "2Cor",
+   "codigo": "2CO",
+   "testamento": "Novo Testamento",
+   "capitulos": 13
+  },
+  {
+   "slug": "galatas",
+   "nome": "Gálatas",
+   "abreviacao": "Gl",
+   "codigo": "GAL",
+   "testamento": "Novo Testamento",
+   "capitulos": 6
+  },
+  {
+   "slug": "efesios",
+   "nome": "Efésios",
+   "abreviacao": "Ef",
+   "codigo": "EPH",
+   "testamento": "Novo Testamento",
+   "capitulos": 6
+  },
+  {
+   "slug": "filipenses",
+   "nome": "Filipenses",
+   "abreviacao": "Fl",
+   "codigo": "PHP",
+   "testamento": "Novo Testamento",
+   "capitulos": 4
+  },
+  {
+   "slug": "colossenses",
+   "nome": "Colossenses",
+   "abreviacao": "Cl",
+   "codigo": "COL",
+   "testamento": "Novo Testamento",
+   "capitulos": 4
+  },
+  {
+   "slug": "1-tessalonicenses",
+   "nome": "1 Tessalonicenses",
+   "abreviacao": "1Ts",
+   "codigo": "1TH",
+   "testamento": "Novo Testamento",
+   "capitulos": 5
+  },
+  {
+   "slug": "2-tessalonicenses",
+   "nome": "2 Tessalonicenses",
+   "abreviacao": "2Ts",
+   "codigo": "2TH",
+   "testamento": "Novo Testamento",
+   "capitulos": 3
+  },
+  {
+   "slug": "1-timoteo",
+   "nome": "1 Timóteo",
+   "abreviacao": "1Tm",
+   "codigo": "1TI",
+   "testamento": "Novo Testamento",
+   "capitulos": 6
+  },
+  {
+   "slug": "2-timoteo",
+   "nome": "2 Timóteo",
+   "abreviacao": "2Tm",
+   "codigo": "2TI",
+   "testamento": "Novo Testamento",
+   "capitulos": 4
+  },
+  {
+   "slug": "tito",
+   "nome": "Tito",
+   "abreviacao": "Tt",
+   "codigo": "TIT",
+   "testamento": "Novo Testamento",
+   "capitulos": 3
+  },
+  {
+   "slug": "filemon",
+   "nome": "Filemon",
+   "abreviacao": "Fm",
+   "codigo": "PHM",
+   "testamento": "Novo Testamento",
+   "capitulos": 1
+  },
+  {
+   "slug": "hebreus",
+   "nome": "Hebreus",
+   "abreviacao": "Hb",
+   "codigo": "HEB",
+   "testamento": "Novo Testamento",
+   "capitulos": 13
+  },
+  {
+   "slug": "tiago",
+   "nome": "Tiago",
+   "abreviacao": "Tg",
+   "codigo": "JAS",
+   "testamento": "Novo Testamento",
+   "capitulos": 5
+  },
+  {
+   "slug": "1-pedro",
+   "nome": "1 Pedro",
+   "abreviacao": "1Pd",
+   "codigo": "1PE",
+   "testamento": "Novo Testamento",
+   "capitulos": 5
+  },
+  {
+   "slug": "2-pedro",
+   "nome": "2 Pedro",
+   "abreviacao": "2Pd",
+   "codigo": "2PE",
+   "testamento": "Novo Testamento",
+   "capitulos": 3
+  },
+  {
+   "slug": "1-joao",
+   "nome": "1 João",
+   "abreviacao": "1Jo",
+   "codigo": "1JN",
+   "testamento": "Novo Testamento",
+   "capitulos": 5
+  },
+  {
+   "slug": "2-joao",
+   "nome": "2 João",
+   "abreviacao": "2Jo",
+   "codigo": "2JN",
+   "testamento": "Novo Testamento",
+   "capitulos": 1
+  },
+  {
+   "slug": "3-joao",
+   "nome": "3 João",
+   "abreviacao": "3Jo",
+   "codigo": "3JN",
+   "testamento": "Novo Testamento",
+   "capitulos": 1
+  },
+  {
+   "slug": "judas",
+   "nome": "Judas",
+   "abreviacao": "Jd",
+   "codigo": "JUD",
+   "testamento": "Novo Testamento",
+   "capitulos": 1
+  },
+  {
+   "slug": "apocalipse",
+   "nome": "Apocalipse",
+   "abreviacao": "Ap",
+   "codigo": "REV",
+   "testamento": "Novo Testamento",
+   "capitulos": 22
+  }
+ ]
+}
