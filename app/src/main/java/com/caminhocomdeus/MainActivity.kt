@@ -20,6 +20,7 @@ import com.caminhocomdeus.ui.welcome.Experience
 import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalContext
 import com.caminhocomdeus.data.BibleRepository
+import com.caminhocomdeus.data.PrayerRepository
 import com.caminhocomdeus.ui.welcome.WelcomeScreen
 
 class MainActivity : ComponentActivity() {
@@ -117,12 +118,11 @@ fun CaminhoComDeusApp() {
             }
 
             composable("prayers") {
+                val context = LocalContext.current
+                val prayers = remember { PrayerRepository.loadPrayers(context) }
                 PrayersScreen(
-                    categories = emptyList(),
-                    onCategoryClick = {},
-                    onBack = {
-                        navController.popBackStack()
-                    }
+                    prayers = prayers,
+                    onBack = { navController.popBackStack() },
                 )
             }
 
