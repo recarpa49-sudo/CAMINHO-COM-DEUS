@@ -8,11 +8,14 @@
         android:roundIcon="@drawable/ic_launcher"
         android:supportsRtl="true"
         android:theme="@style/Theme.CaminhoComDeus">
-        <!--
-            MainActivity e navegação pertencem à etapa do ChatGPT.
-            A activity principal será declarada aqui quando esse código
-            for integrado, sem duplicar o trabalho da equipe.
-        -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
     </application>
 
 </manifest>
