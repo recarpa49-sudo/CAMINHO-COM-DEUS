@@ -25,6 +25,7 @@ import com.caminhocomdeus.ui.theme.*
 @Composable
 fun PrayersScreen(
     prayers: List<Prayer> = emptyList(),
+    readingTextColor: androidx.compose.ui.graphics.Color? = null,
     onBack: () -> Unit = {},
 ) {
     var selectedCategoryId by rememberSaveable { mutableStateOf<String?>(null) }
@@ -55,7 +56,7 @@ fun PrayersScreen(
                     Text(
                         text = selectedPrayer.text,
                         style = MaterialTheme.typography.bodyLarge,
-                        color = MaterialTheme.colorScheme.onSurface,
+                        color = readingTextColor ?: MaterialTheme.colorScheme.onSurface,
                     )
                 }
             }

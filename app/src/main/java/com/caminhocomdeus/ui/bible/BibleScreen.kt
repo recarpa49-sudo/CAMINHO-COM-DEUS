@@ -28,6 +28,7 @@ fun BibleScreen(
     testaments: List<String> = emptyList(),
     selectedTestament: String? = null,
     onTestamentSelected: (String?) -> Unit = {},
+    readingTextColor: androidx.compose.ui.graphics.Color? = null,
 ) {
     AppScreen(title = "Bíblia", onBack = onBack) {
         item {
@@ -101,6 +102,7 @@ fun BibleScreen(
                         ?: if (selectedChapter == null) "Selecione um capítulo."
                         else "O texto do capítulo $selectedChapter aparecerá aqui.",
                     style = ScriptureStyle,
+                    color = readingTextColor ?: MaterialTheme.colorScheme.onBackground,
                 )
             }
         }

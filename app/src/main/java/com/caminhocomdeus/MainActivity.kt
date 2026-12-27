@@ -21,7 +21,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalContext
 import com.caminhocomdeus.data.BibleDatabase
 import com.caminhocomdeus.data.BibleRepository
+import com.caminhocomdeus.data.BookRepository
 import com.caminhocomdeus.data.PrayerRepository
+import com.caminhocomdeus.ui.book.BookScreen
+import com.caminhocomdeus.ui.theme.ReadingTextColor
 import com.caminhocomdeus.ui.welcome.WelcomeScreen
 
 class MainActivity : ComponentActivity() {
@@ -41,6 +44,10 @@ fun CaminhoComDeusApp() {
 
     var experience by rememberSaveable {
         mutableStateOf(Experience.EVANGELICAL)
+    }
+
+    var readingTextColor by rememberSaveable {
+        mutableStateOf(ReadingTextColor.DEFAULT)
     }
 
     val darkTheme = when (themeMode) {
@@ -81,6 +88,9 @@ fun CaminhoComDeusApp() {
                     },
                     onQuizClick = {
                         navController.navigate("quiz")
+                    },
+                    onBookClick = {
+                        navController.navigate("book")
                     },
                     onSettingsClick = {
                         navController.navigate("settings")
@@ -145,6 +155,7 @@ fun CaminhoComDeusApp() {
                         }
                     },
                     testaments = bibleBooks.map { it.testament }.distinct(),
+                    readingTextColor = readingTextColor.resolve(darkTheme),
                     selectedTestament = selectedTestament,
                     onTestamentSelected = { selectedTestament = it },
                 )
@@ -155,6 +166,17 @@ fun CaminhoComDeusApp() {
                 val prayers = remember { PrayerRepository.loadPrayers(context) }
                 PrayersScreen(
                     prayers = prayers,
+                    readingTextColor = readingTextColor.resolve(darkTheme),
+                    onBack = { navController.popBackStack() },
+                )
+            }
+
+            composable("book") {
+                val context = LocalContext.current
+                val book = remember { BookRepository.loadBook(context) }
+                BookScreen(
+                    book = book,
+                    readingTextColor = readingTextColor.resolve(darkTheme),
                     onBack = { navController.popBackStack() },
                 )
             }
@@ -179,6 +201,11 @@ fun CaminhoComDeusApp() {
                     },
                     onExperienceChange = {
                         experience = it
+                    },
+                    readingTextColor = readingTextColor,
+                    darkTheme = darkTheme,
+                    onReadingTextColorChange = {
+                        readingTextColor = it
                     },
                     onBack = {
                         navController.popBackStack()

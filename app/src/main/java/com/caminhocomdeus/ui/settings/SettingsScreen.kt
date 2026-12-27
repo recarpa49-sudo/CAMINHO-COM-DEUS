@@ -19,6 +19,9 @@ fun SettingsScreen(
     appVersion: String = "—",
     onThemeModeChange: (ThemeMode) -> Unit = {},
     onExperienceChange: (Experience) -> Unit = {},
+    readingTextColor: ReadingTextColor = ReadingTextColor.DEFAULT,
+    darkTheme: Boolean = false,
+    onReadingTextColorChange: (ReadingTextColor) -> Unit = {},
     onBack: () -> Unit = {},
 ) {
     AppScreen(title = "Configurações", onBack = onBack) {
@@ -31,6 +34,23 @@ fun SettingsScreen(
         items(Experience.entries.size) { i ->
             val option = Experience.entries[i]
             AppOptionCard(option.label, { onExperienceChange(option) }, selected = option == experience)
+        }
+        item { AppCardTitle("Cor do texto de leitura") }
+        item {
+            AppCardBody(
+                "Vale para a Bíblia, o livro e as orações. No padrão, o tema " +
+                    "escuro usa letras claras e o tema claro usa letras escuras.",
+            )
+        }
+        items(ReadingTextColor.entries.size) { i ->
+            val option = ReadingTextColor.entries[i]
+            val warning = option.warning(darkTheme)
+            AppOptionCard(
+                title = option.label,
+                body = warning,
+                onClick = { onReadingTextColorChange(option) },
+                selected = option == readingTextColor,
+            )
         }
         item { AppDivider() }
         item {

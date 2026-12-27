@@ -39,6 +39,11 @@ fun AppScreen(
             listOf(Color(0xFFFFFBF2), OffWhite, Color(0xFFF7F0E1))
         },
     )
+    // Sem Surface, o LocalContentColor padrão é preto: textos fora dos
+    // cartões ficavam pretos no tema escuro. Forçamos a cor do tema.
+    CompositionLocalProvider(
+        LocalContentColor provides MaterialTheme.colorScheme.onBackground,
+    ) {
     Box(Modifier.fillMaxSize().background(gradient)) {
         Column(Modifier.safeDrawingPadding()) {
             AppHeader(
@@ -62,6 +67,7 @@ fun AppScreen(
                 content = content,
             )
         }
+    }
     }
 }
 
