@@ -20,7 +20,7 @@ fun AppCard(
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val colors = MaterialTheme.colorScheme
-    val elevation = if (variant == AppCardVariant.Elevated) Elevations.medium else Elevations.none
+    val elevation = if (variant == AppCardVariant.Elevated) Elevations.low else Elevations.none
     Surface(
         modifier = modifier,
         shape = CardShape,
@@ -28,8 +28,7 @@ fun AppCard(
         contentColor = colors.onSurface,
         tonalElevation = elevation,
         shadowElevation = elevation,
-        border = if (variant == AppCardVariant.Outlined)
-            BorderStroke(Sizes.dividerThickness, AppTheme.extendedColors.cardBorder) else null,
+        border = BorderStroke(Sizes.dividerThickness, AppTheme.extendedColors.cardBorder),
     ) {
         Column(Modifier.fillMaxWidth().padding(contentPadding), Arrangement.spacedBy(Spacing.sm), content = content)
     }

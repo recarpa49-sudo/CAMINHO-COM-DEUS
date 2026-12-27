@@ -20,7 +20,7 @@ fun AppHeader(
     leadingIcon: (@Composable () -> Unit)? = null,
     trailingActions: (@Composable RowScope.() -> Unit)? = null,
 ) {
-    Surface(modifier.fillMaxWidth(), color = MaterialTheme.colorScheme.background) {
+    Surface(modifier.fillMaxWidth(), color = Color.Transparent) {
         Row(
             Modifier.fillMaxWidth().heightIn(min = Sizes.headerHeight)
                 .padding(horizontal = Paddings.screenHorizontal, vertical = Spacing.md),

@@ -11,8 +11,8 @@ val CaminhoShapes = Shapes(
     large = RoundedCornerShape(20.dp),
     extraLarge = RoundedCornerShape(28.dp),
 )
-val CardShape = RoundedCornerShape(16.dp)
-val ButtonShape = RoundedCornerShape(12.dp)
-val FieldShape = RoundedCornerShape(12.dp)
+val CardShape = RoundedCornerShape(24.dp)
+val ButtonShape = RoundedCornerShape(16.dp)
+val FieldShape = RoundedCornerShape(16.dp)
 val ChipShape = RoundedCornerShape(50)
 val BottomSheetShape = RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp)

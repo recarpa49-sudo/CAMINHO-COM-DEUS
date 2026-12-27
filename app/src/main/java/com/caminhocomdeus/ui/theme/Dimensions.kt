@@ -7,8 +7,8 @@ object Spacing {
     val xl = 20.dp; val xxl = 24.dp; val xxxl = 32.dp; val huge = 48.dp
 }
 object Paddings {
-    val screenHorizontal = 20.dp; val screenVertical = 16.dp
-    val card = 16.dp; val cardCompact = 12.dp; val section = 24.dp
+    val screenHorizontal = 24.dp; val screenVertical = 16.dp
+    val card = 20.dp; val cardCompact = 12.dp; val section = 24.dp
 }
 object Sizes {
     val buttonHeight = 52.dp; val buttonHeightSmall = 44.dp

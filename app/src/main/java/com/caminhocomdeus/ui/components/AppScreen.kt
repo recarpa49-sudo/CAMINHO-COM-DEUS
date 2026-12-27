@@ -6,6 +6,10 @@ import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.foundation.background
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 import com.caminhocomdeus.ui.components.*
 import com.caminhocomdeus.ui.theme.*
 import androidx.compose.foundation.clickable
@@ -26,7 +30,16 @@ fun AppScreen(
     actions: (@Composable RowScope.() -> Unit)? = null,
     content: LazyListScope.() -> Unit,
 ) {
-    Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+    val background = MaterialTheme.colorScheme.background
+    val dark = background.luminance() < 0.5f
+    val gradient = Brush.verticalGradient(
+        colors = if (dark) {
+            listOf(Color(0xFF171208), Color(0xFF0A0A0A), Color(0xFF120E08))
+        } else {
+            listOf(Color(0xFFFFFBF2), OffWhite, Color(0xFFF7F0E1))
+        },
+    )
+    Box(Modifier.fillMaxSize().background(gradient)) {
         Column(Modifier.safeDrawingPadding()) {
             AppHeader(
                 title = title,
