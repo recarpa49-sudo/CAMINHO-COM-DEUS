@@ -17,6 +17,9 @@ import com.caminhocomdeus.ui.settings.SettingsScreen
 import com.caminhocomdeus.ui.settings.ThemeMode
 import com.caminhocomdeus.ui.theme.CaminhoComDeusTheme
 import com.caminhocomdeus.ui.welcome.Experience
+import androidx.compose.runtime.remember
+import androidx.compose.ui.platform.LocalContext
+import com.caminhocomdeus.data.BibleRepository
 import com.caminhocomdeus.ui.welcome.WelcomeScreen
 
 class MainActivity : ComponentActivity() {
@@ -84,11 +87,32 @@ fun CaminhoComDeusApp() {
             }
 
             composable("bible") {
+                val context = LocalContext.current
+                val bibleBooks = remember { BibleRepository.loadBooks(context) }
+                var selectedBook by rememberSaveable { mutableStateOf(bibleBooks.firstOrNull()?.name ?: "") }
+                var selectedChapter by rememberSaveable { mutableStateOf(1) }
+                var bibleQuery by rememberSaveable { mutableStateOf("") }
+                val currentBook = bibleBooks.firstOrNull { it.name == selectedBook }
+                    ?: bibleBooks.firstOrNull()
+                val chapterText = remember(currentBook, selectedChapter, bibleQuery) {
+                    currentBook?.let {
+                        BibleRepository.chapterText(context, it.slug, selectedChapter, bibleQuery)
+                    } ?: ""
+                }
                 BibleScreen(
-                    books = emptyList(),
-                    onBack = {
-                        navController.popBackStack()
-                    }
+                    books = bibleBooks.map { it.name },
+                    chapters = (1..(currentBook?.chapters ?: 1)).toList(),
+                    selectedBook = currentBook?.name ?: "",
+                    selectedChapter = selectedChapter,
+                    chapterText = chapterText,
+                    query = bibleQuery,
+                    onQueryChange = { bibleQuery = it },
+                    onBookSelected = {
+                        selectedBook = it
+                        selectedChapter = 1
+                    },
+                    onChapterSelected = { selectedChapter = it },
+                    onBack = { navController.popBackStack() },
                 )
             }
 
