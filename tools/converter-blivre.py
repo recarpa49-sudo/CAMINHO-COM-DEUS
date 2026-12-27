@@ -70,13 +70,31 @@ def limpar(texto: str) -> str:
     return texto.strip()
 
 
-def aplicar_correcoes(slug: str, lista_capitulos: list[dict]) -> None:
-    """Corrige apenas a numeração, sem alterar palavras do texto bíblico.
+def aplicar_correcoes(slug: str, versao: str, lista_capitulos: list[dict]) -> None:
+    """Aplica correções documentadas, sem inventar texto bíblico.
 
-    Na fonte f4 da BLIVRE (TR e N4) falta o marcador de Marcos 5:19: o texto
-    do versículo 19 vem incorporado ao 18. Aqui ele é separado no início de
-    "Porém Jesus não lhe permitiu", restaurando a numeração 18/19.
+    1. Na fonte f4 da BLIVRE (TR e N4) falta o marcador de Marcos 5:19: o
+       texto do versículo 19 vem incorporado ao 18. Aqui ele é separado no
+       início de "Porém Jesus não lhe permitiu", restaurando a numeração.
+    2. Na fonte f4 da BLIVRE TR falta o texto de Atos 28:29 (só há a nota).
+       O texto é suprido da edição BLIVRE de 2018, da mesma tradução, com
+       nota explicativa no versículo, até a fonte atual ser corrigida.
     """
+    if slug == "atos" and versao.startswith("BLIVRE TR"):
+        for capitulo in lista_capitulos:
+            if capitulo["numero"] != 28:
+                continue
+            for versiculo in capitulo["versiculos"]:
+                if versiculo["numero"] == 29 and not versiculo["texto"]:
+                    versiculo["texto"] = (
+                        "E havendo ele dito isto, os judeus foram embora, "
+                        "havendo entre eles grande discussão."
+                    )
+                    versiculo.setdefault("notas", []).append(
+                        "Texto suprido da edição BLIVRE de 2018: na fonte "
+                        "atual (2025.1.0) este versículo está sem texto na TR."
+                    )
+        return
     if slug != "marcos":
         return
     for capitulo in lista_capitulos:
@@ -212,7 +230,7 @@ def converter_livro(caminho: Path, slug: str, testamento: str, versao: str) -> d
         for versiculo in capitulo["versiculos"]:
             versiculo["texto"] = limpar(versiculo["texto"])
 
-    aplicar_correcoes(slug, lista_capitulos)
+    aplicar_correcoes(slug, versao, lista_capitulos)
 
     return {
         "livro": meta.get("name-short", slug),
