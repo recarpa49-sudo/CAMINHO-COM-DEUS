@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="CAMINHO COM DEUS — leitor bíblico offline com a Bíblia Livre (BLIVRE).">
+  <meta name="theme-color" content="#5b3a8e">
+  <title>CAMINHO COM DEUS — Bíblia</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body>
+  <header class="topo">
+    <div>
+      <h1>✝️ CAMINHO COM DEUS</h1>
+      <p>Fé, conhecimento e propósito</p>
+    </div>
+    <button id="tema" type="button" aria-label="Alternar tema claro e escuro">🌙</button>
+  </header>
+
+  <main>
+    <section class="painel" aria-label="Controles de leitura">
+      <label>
+        Versão
+        <select id="versao"></select>
+      </label>
+      <label>
+        Livro
+        <select id="livro"></select>
+      </label>
+      <label>
+        Capítulo
+        <select id="capitulo"></select>
+      </label>
+      <div class="acoes">
+        <button id="anterior" type="button">← Anterior</button>
+        <button id="proximo" type="button">Próximo →</button>
+      </div>
+    </section>
+
+    <section class="painel" aria-label="Busca e favoritos">
+      <form id="busca-form">
+        <label for="busca">Buscar na Bíblia</label>
+        <div class="busca-linha">
+          <input id="busca" type="search" placeholder="Ex.: fé, amor, Deus é amor" autocomplete="off">
+          <button type="submit">Buscar</button>
+        </div>
+      </form>
+      <div class="acoes">
+        <button id="mostrar-favoritos" type="button">⭐ Favoritos</button>
+        <button id="baixar-offline" type="button">⬇️ Baixar esta versão para offline</button>
+      </div>
+      <p id="status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section id="resultados" class="painel oculto" aria-label="Resultados"></section>
+
+    <article class="leitura" aria-label="Texto bíblico">
+      <h2 id="titulo-capitulo">Carregando…</h2>
+      <p id="titulo-salmo" class="titulo-salmo"></p>
+      <div id="versiculos"></div>
+      <div class="acoes navegacao-final">
+        <button id="anterior-final" type="button">← Anterior</button>
+        <button id="proximo-final" type="button">Próximo →</button>
+      </div>
+    </article>
+
+    <section class="painel creditos" aria-label="Sobre e créditos">
+      <h2>Sobre / Créditos</h2>
+      <p id="creditos-texto"></p>
+      <p>
+        Fonte dos textos:
+        <a href="https://github.com/blivre/BibliaLivre" rel="noopener">github.com/blivre/BibliaLivre</a>.
+        Licença:
+        <a href="http://creativecommons.org/licenses/by/3.0/br/" rel="noopener">Creative Commons Atribuição 3.0 Brasil</a>.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <p>CAMINHO COM DEUS — Bíblia Livre (BLIVRE)</p>
+  </footer>
+
+  <script src="assets/js/app.js" defer></script>
+</body>
+</html>

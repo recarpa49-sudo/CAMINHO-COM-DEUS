@@ -71,3 +71,37 @@ A tecnologia definitiva e a estrutura de arquivos serão documentadas após a de
 Criar uma plataforma que ajude pessoas a conhecer melhor a Bíblia, fortalecer sua fé e manter uma rotina de aprendizado e oração.
 
 **CAMINHO COM DEUS — Fé, conhecimento e propósito.**
+
+## 📖 Leitor bíblico (BLIVRE)
+
+O repositório já contém um leitor bíblico web leve, sem framework, pensado para celulares modestos e para ser reaproveitado na futura versão Android:
+
+- 66 livros, nas versões **BLIVRE TR** (Textus Receptus) e **BLIVRE N4** (Nestle 1904);
+- seleção de livro e capítulo, versículos numerados e navegação entre capítulos;
+- busca por palavras e expressões, sem diferenciar acentos;
+- favoritos de versículos salvos no aparelho;
+- tema claro e escuro;
+- funcionamento offline após baixar a versão escolhida no próprio leitor.
+
+Os textos ficam em JSON, um arquivo por livro:
+
+```text
+public/biblia/
+  livros.json
+  tr/genesis.json
+  tr/mateus.json
+  n4/genesis.json
+  n4/mateus.json
+```
+
+Para abrir localmente, sirva a pasta do projeto com um servidor estático (por exemplo, `python3 -m http.server`) e acesse `index.html`. Abrir o arquivo diretamente pode bloquear a leitura dos JSON pelo navegador.
+
+### Fonte, licença e créditos
+
+Não há JSON oficial no repositório da Bíblia Livre; os JSON deste projeto foram convertidos dos textos-fonte oficiais em `textos/f4`, sem alterar o conteúdo bíblico. Para regenerar:
+
+```bash
+python3 tools/converter-blivre.py /caminho/para/BibliaLivre/textos/f4
+```
+
+> Todas as Escrituras em português citadas são da Bíblia Livre (BLIVRE), Copyright © Diego Santos, Mario Sérgio, e Marco Teles, http://sites.google.com/site/biblialivre/ — versão 2025.1.0 (janeiro de 2025). Licença Creative Commons Atribuição 3.0 Brasil (http://creativecommons.org/licenses/by/3.0/br/). Reprodução permitida desde que devidamente mencionados fonte e autores.
