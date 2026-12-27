@@ -23,10 +23,54 @@ fun BibleScreen(
     onBookSelected: (String?) -> Unit = {},
     onChapterSelected: (Int) -> Unit = {},
     onBack: () -> Unit = {},
+    translation: String = "tr",
+    onTranslationChange: (String) -> Unit = {},
+    testaments: List<String> = emptyList(),
+    selectedTestament: String? = null,
+    onTestamentSelected: (String?) -> Unit = {},
 ) {
     AppScreen(title = "Bíblia", onBack = onBack) {
+        item {
+            Row(horizontalArrangement = Arrangement.spacedBy(Spacing.sm)) {
+                AppButton(
+                    text = "Católica (Matos Soares)",
+                    size = AppButtonSize.Small,
+                    variant = if (translation == "matos") AppButtonVariant.Secondary
+                    else AppButtonVariant.Outlined,
+                    onClick = { onTranslationChange("matos") },
+                )
+                AppButton(
+                    text = "Bíblia Livre (BLIVRE)",
+                    size = AppButtonSize.Small,
+                    variant = if (translation != "matos") AppButtonVariant.Secondary
+                    else AppButtonVariant.Outlined,
+                    onClick = { onTranslationChange("tr") },
+                )
+            }
+        }
         if (selectedBook == null) {
-            item { AppTextField(query, onQueryChange, placeholder = "Buscar livro") }
+            if (testaments.isNotEmpty()) {
+                item {
+                    LazyRow(horizontalArrangement = Arrangement.spacedBy(Spacing.sm)) {
+                        items(testaments) { testament ->
+                            AppButton(
+                                text = testament,
+                                size = AppButtonSize.Small,
+                                variant = if (testament == selectedTestament) {
+                                    AppButtonVariant.Secondary
+                                } else {
+                                    AppButtonVariant.Outlined
+                                },
+                                onClick = {
+                                    onTestamentSelected(
+                                        if (testament == selectedTestament) null else testament,
+                                    )
+                                },
+                            )
+                        }
+                    }
+                }
+            }
             if (books.isEmpty()) {
                 item { AppCard(variant = AppCardVariant.Outlined) { AppCardBody("Os livros aparecerão aqui.") } }
             }
@@ -50,6 +94,7 @@ fun BibleScreen(
                     }
                 }
             }
+            item { AppTextField(query, onQueryChange, placeholder = "Buscar palavra neste livro") }
             item {
                 Text(
                     text = chapterText

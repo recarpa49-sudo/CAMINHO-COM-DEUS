@@ -37,5 +37,21 @@ fun SettingsScreen(
             AppCardTitle("Sobre o aplicativo")
             AppCardBody("Caminho com Deus, versão $appVersion")
         }
+        item { AppDivider() }
+        item { AppCardTitle("Sobre / Créditos") }
+        item {
+            AppCardBody(
+                "Bíblia Católica: texto na tradução de domínio público do " +
+                    "Pe. Manuel de Matos Soares (1878-1955), a partir da Vulgata Latina. " +
+                    "Edição digital: bibliacatolica/biblia, licença CC0 1.0.",
+            )
+        }
+        item {
+            AppCardBody(
+                "Bíblia Livre (BLIVRE), versão 2025.1.0: Copyright © Diego Santos, " +
+                    "Mario Sérgio e Marco Teles. Licença Creative Commons " +
+                    "Atribuição 3.0 Brasil (CC BY 3.0 BR).",
+            )
+        }
     }
 }

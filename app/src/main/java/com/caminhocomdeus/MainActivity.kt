@@ -19,6 +19,7 @@ import com.caminhocomdeus.ui.theme.CaminhoComDeusTheme
 import com.caminhocomdeus.ui.welcome.Experience
 import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalContext
+import com.caminhocomdeus.data.BibleDatabase
 import com.caminhocomdeus.data.BibleRepository
 import com.caminhocomdeus.data.PrayerRepository
 import com.caminhocomdeus.ui.welcome.WelcomeScreen
@@ -89,31 +90,63 @@ fun CaminhoComDeusApp() {
 
             composable("bible") {
                 val context = LocalContext.current
-                val bibleBooks = remember { BibleRepository.loadBooks(context) }
-                var selectedBook by rememberSaveable { mutableStateOf(bibleBooks.firstOrNull()?.name ?: "") }
+                LaunchedEffect(Unit) { BibleDatabase.importIfNeeded(context) }
+                // Padrão ao abrir a Bíblia conforme a experiência:
+                // Católica -> Matos Soares (73 livros);
+                // Evangélica -> BLIVRE (66 livros).
+                // O seletor manual na leitura pode trocar a tradução.
+                var translation by remember(experience) {
+                    mutableStateOf(
+                        if (experience == Experience.CATHOLIC) "matos" else "tr",
+                    )
+                }
+                val bibleBooks = remember(translation) {
+                    BibleRepository.loadBooks(context, translation)
+                }
+                var selectedBookSlug by rememberSaveable { mutableStateOf<String?>(null) }
                 var selectedChapter by rememberSaveable { mutableStateOf(1) }
                 var bibleQuery by rememberSaveable { mutableStateOf("") }
-                val currentBook = bibleBooks.firstOrNull { it.name == selectedBook }
-                    ?: bibleBooks.firstOrNull()
-                val chapterText = remember(currentBook, selectedChapter, bibleQuery) {
+                var selectedTestament by rememberSaveable { mutableStateOf<String?>(null) }
+                val currentBook = bibleBooks.firstOrNull { it.slug == selectedBookSlug }
+                val chapterText = remember(currentBook, selectedChapter, bibleQuery, translation) {
                     currentBook?.let {
-                        BibleRepository.chapterText(context, it.slug, selectedChapter, bibleQuery)
+                        BibleRepository.chapterText(
+                            context, it.slug, selectedChapter, bibleQuery, translation,
+                        )
                     } ?: ""
                 }
                 BibleScreen(
-                    books = bibleBooks.map { it.name },
+                    books = bibleBooks
+                        .filter { selectedTestament == null || it.testament == selectedTestament }
+                        .map { it.name },
                     chapters = (1..(currentBook?.chapters ?: 1)).toList(),
-                    selectedBook = currentBook?.name ?: "",
+                    selectedBook = currentBook?.name,
                     selectedChapter = selectedChapter,
                     chapterText = chapterText,
                     query = bibleQuery,
                     onQueryChange = { bibleQuery = it },
-                    onBookSelected = {
-                        selectedBook = it
+                    onBookSelected = { name ->
+                        selectedBookSlug = bibleBooks.firstOrNull { it.name == name }?.slug
                         selectedChapter = 1
+                        bibleQuery = ""
                     },
                     onChapterSelected = { selectedChapter = it },
                     onBack = { navController.popBackStack() },
+                    translation = translation,
+                    onTranslationChange = { newTranslation ->
+                        val newBooks = BibleRepository.loadBooks(context, newTranslation)
+                        translation = newTranslation
+                        if (newBooks.none { it.slug == selectedBookSlug }) {
+                            selectedBookSlug = null
+                            selectedChapter = 1
+                        } else {
+                            val chapters = newBooks.first { it.slug == selectedBookSlug }.chapters
+                            if (selectedChapter > chapters) selectedChapter = chapters
+                        }
+                    },
+                    testaments = bibleBooks.map { it.testament }.distinct(),
+                    selectedTestament = selectedTestament,
+                    onTestamentSelected = { selectedTestament = it },
                 )
             }
 

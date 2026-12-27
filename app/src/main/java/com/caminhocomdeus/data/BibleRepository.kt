@@ -4,24 +4,27 @@ import android.content.Context
 import org.json.JSONObject
 import java.text.Normalizer
 
-/** Livro da Bíblia Livre (BLIVRE) disponível nos assets do app. */
+/** Livro bíblico disponível nos assets do app. */
 data class BibleBook(
     val slug: String,
     val name: String,
     val chapters: Int,
+    val testament: String = "",
 )
 
 /**
- * Leitura offline da Bíblia Livre (BLIVRE 2025.1.0, CC BY 3.0 BR).
- * Textos em assets/biblia (versão TR por padrão; N4 também incluída).
- * Créditos completos em assets/biblia/livros.json.
+ * Leitura offline das traduções em assets/biblia:
+ * "matos" = Bíblia Católica, Pe. Manuel de Matos Soares (73 livros,
+ * domínio público/CC0); "tr"/"n4" = Bíblia Livre BLIVRE 2025.1.0
+ * (66 livros, CC BY 3.0 BR). Créditos nos arquivos de índice.
  */
 object BibleRepository {
     private var cachedSlug: String? = null
     private var cachedBook: JSONObject? = null
 
-    fun loadBooks(context: Context): List<BibleBook> {
-        val root = JSONObject(readAsset(context, "biblia/livros.json"))
+    fun loadBooks(context: Context, version: String = "tr"): List<BibleBook> {
+        val index = if (version == "matos") "biblia/livros-catolica.json" else "biblia/livros.json"
+        val root = JSONObject(readAsset(context, index))
         val array = root.getJSONArray("livros")
         return List(array.length()) { index ->
             val item = array.getJSONObject(index)
@@ -29,6 +32,7 @@ object BibleRepository {
                 slug = item.getString("slug"),
                 name = item.getString("nome"),
                 chapters = item.getInt("capitulos"),
+                testament = item.optString("testamento"),
             )
         }
     }
