@@ -26,6 +26,11 @@ import com.caminhocomdeus.data.PrayerRepository
 import com.caminhocomdeus.ui.book.BookScreen
 import com.caminhocomdeus.ui.theme.ReadingTextColor
 import com.caminhocomdeus.ui.welcome.WelcomeScreen
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.ui.Modifier
+import com.caminhocomdeus.data.ConsentManager
+import com.caminhocomdeus.ui.privacy.ConsentDialog
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -58,6 +63,20 @@ fun CaminhoComDeusApp() {
 
     CaminhoComDeusTheme(darkTheme = darkTheme) {
         val navController = rememberNavController()
+        val appContext = LocalContext.current
+
+        // Consentimento de cookies/privacidade (LGPD): no primeiro
+        // acesso (ou se a política mudar de versão), o aviso aparece
+        // sobre a tela inicial antes do uso do app. Nenhuma categoria
+        // opcional é permitida antes da escolha (ConsentManager).
+        var consentRecord by remember { mutableStateOf(ConsentManager.init(appContext)) }
+        var showConsent by remember { mutableStateOf(!ConsentManager.hasConsent(appContext)) }
+        val saveConsent: (Boolean, Boolean) -> Unit = { analytics, marketing ->
+            consentRecord = ConsentManager.save(appContext, analytics, marketing)
+            showConsent = false
+        }
+
+        Box(Modifier.fillMaxSize()) {
 
         NavHost(
             navController = navController,
@@ -207,11 +226,21 @@ fun CaminhoComDeusApp() {
                     onReadingTextColorChange = {
                         readingTextColor = it
                     },
+                    consentRecord = consentRecord,
+                    onConsentSave = saveConsent,
                     onBack = {
                         navController.popBackStack()
                     }
                 )
             }
+        }
+
+        if (showConsent) {
+            ConsentDialog(
+                initial = consentRecord,
+                onSave = saveConsent,
+            )
+        }
         }
     }
 }
