@@ -37,7 +37,7 @@ fun BookScreen(
                 AppOptionCard(
                     title = "Capítulo ${item.number}",
                     body = item.title,
-                    icon = Icons.Filled.Book,
+                    icon = Icons.Filled.Info,
                     onClick = { selectedChapter = item.number },
                 )
             }
