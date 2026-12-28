@@ -19,6 +19,7 @@ fun HomeScreen(
     onQuizClick: () -> Unit = {},
     onBookClick: () -> Unit = {},
     onDonationsClick: () -> Unit = {},
+    onFeedbackClick: () -> Unit = {},
     onSettingsClick: () -> Unit = {},
 ) {
     AppScreen(
@@ -42,5 +43,6 @@ fun HomeScreen(
         item { AppOptionCard("Quiz", onQuizClick, "Escolha categoria e nível", iconRes = R.drawable.ic_quiz to R.drawable.ic_quiz_claro) }
         item { AppOptionCard("Livros", onBookClick, "O Peregrino, de John Bunyan — ler e ouvir", iconRes = R.drawable.ic_estudos_biblicos to R.drawable.ic_estudos_biblicos_claro) }
         item { AppOptionCard("Doações", onDonationsClick, "Ajude instituições confiáveis", iconRes = R.drawable.ic_favoritos to R.drawable.ic_favoritos_claro) }
+        item { AppOptionCard("Feedback", onFeedbackClick, "Sugira livros e ideias para o app", iconRes = R.drawable.ic_anotacoes to R.drawable.ic_anotacoes_claro) }
     }
 }

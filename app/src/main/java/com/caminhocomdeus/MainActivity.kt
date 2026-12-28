@@ -25,6 +25,7 @@ import com.caminhocomdeus.data.BookRepository
 import com.caminhocomdeus.data.PrayerRepository
 import com.caminhocomdeus.ui.book.BookScreen
 import com.caminhocomdeus.ui.donations.DonationsScreen
+import com.caminhocomdeus.ui.feedback.FeedbackScreen
 import com.caminhocomdeus.ui.theme.ReadingTextColor
 import com.caminhocomdeus.ui.welcome.WelcomeScreen
 import androidx.compose.foundation.layout.Box
@@ -114,6 +115,9 @@ fun CaminhoComDeusApp() {
                     },
                     onDonationsClick = {
                         navController.navigate("donations")
+                    },
+                    onFeedbackClick = {
+                        navController.navigate("feedback")
                     },
                     onSettingsClick = {
                         navController.navigate("settings")
@@ -216,6 +220,13 @@ fun CaminhoComDeusApp() {
 
             composable("donations") {
                 DonationsScreen(onBack = { navController.popBackStack() })
+            }
+
+            composable("feedback") {
+                FeedbackScreen(
+                    appVersion = "0.1.0",
+                    onBack = { navController.popBackStack() },
+                )
             }
 
             composable("settings") {
