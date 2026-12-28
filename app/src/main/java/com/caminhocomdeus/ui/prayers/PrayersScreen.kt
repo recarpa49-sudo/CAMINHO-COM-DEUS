@@ -12,6 +12,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import com.caminhocomdeus.R
 import com.caminhocomdeus.data.Prayer
 import com.caminhocomdeus.data.PrayerCategory
 import com.caminhocomdeus.data.PrayerRepository
@@ -71,7 +72,7 @@ fun PrayersScreen(
                 AppOptionCard(
                     title = prayer.title,
                     body = prayer.description,
-                    icon = Icons.Filled.Favorite,
+                    iconRes = R.drawable.ic_oracoes to R.drawable.ic_oracoes_claro,
                     onClick = { selectedPrayerId = prayer.id },
                 )
             }
@@ -86,7 +87,7 @@ fun PrayersScreen(
                 AppOptionCard(
                     title = category.name,
                     body = if (category.count == 1) "1 oração" else "${category.count} orações",
-                    icon = Icons.Filled.Favorite,
+                    iconRes = R.drawable.ic_oracoes to R.drawable.ic_oracoes_claro,
                     onClick = { selectedCategoryId = category.id },
                 )
             }

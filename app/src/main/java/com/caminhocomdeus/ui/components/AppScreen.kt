@@ -12,6 +12,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
 import com.caminhocomdeus.ui.components.*
+import com.caminhocomdeus.R
 import com.caminhocomdeus.ui.theme.*
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.lazy.LazyColumn
@@ -53,7 +54,7 @@ fun AppScreen(
                 leadingIcon = onBack?.let { back ->
                     {
                         IconButton(onClick = back) {
-                            AppIcon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Voltar")
+                            AppDrawableIcon(R.drawable.ic_voltar, R.drawable.ic_voltar_claro, contentDescription = "Voltar")
                         }
                     }
                 },
@@ -79,6 +80,8 @@ fun AppOptionCard(
     onClick: () -> Unit,
     body: String? = null,
     icon: ImageVector? = null,
+    // Ícone da identidade visual: par (tema claro, tema escuro) de drawables.
+    iconRes: Pair<Int, Int>? = null,
     selected: Boolean? = null,
 ) {
     val base = Modifier.fillMaxWidth().clip(CardShape)
@@ -91,7 +94,8 @@ fun AppOptionCard(
             horizontalArrangement = Arrangement.spacedBy(Spacing.md),
             verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
         ) {
-            if (icon != null) AppIconBadge(icon)
+            if (iconRes != null) AppDrawableIconBadge(iconRes.first, iconRes.second)
+            else if (icon != null) AppIconBadge(icon)
             Column(Modifier.weight(1f)) {
                 AppCardTitle(title)
                 if (body != null) AppCardBody(body)

@@ -10,6 +10,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import com.caminhocomdeus.R
 import com.caminhocomdeus.ui.components.*
 import com.caminhocomdeus.ui.theme.*
 import com.caminhocomdeus.ui.welcome.Experience
@@ -48,12 +49,25 @@ fun SettingsScreen(
         item { AppCardTitle("Tema") }
         items(ThemeMode.entries.size) { i ->
             val mode = ThemeMode.entries[i]
-            AppOptionCard(mode.label, { onThemeModeChange(mode) }, selected = mode == themeMode)
+            AppOptionCard(
+                mode.label, { onThemeModeChange(mode) }, selected = mode == themeMode,
+                iconRes = when (mode) {
+                    ThemeMode.LIGHT -> R.drawable.ic_tema_claro to R.drawable.ic_tema_claro_claro
+                    ThemeMode.DARK -> R.drawable.ic_tema_escuro to R.drawable.ic_tema_escuro_claro
+                    ThemeMode.SYSTEM -> R.drawable.ic_configuracoes to R.drawable.ic_configuracoes_claro
+                },
+            )
         }
         item { AppCardTitle("Experiência") }
         items(Experience.entries.size) { i ->
             val option = Experience.entries[i]
-            AppOptionCard(option.label, { onExperienceChange(option) }, selected = option == experience)
+            AppOptionCard(
+                option.label, { onExperienceChange(option) }, selected = option == experience,
+                iconRes = when (option) {
+                    Experience.EVANGELICAL -> R.drawable.ic_evangelica to R.drawable.ic_evangelica_claro
+                    Experience.CATHOLIC -> R.drawable.ic_catolica to R.drawable.ic_catolica_claro
+                },
+            )
         }
         item { AppCardTitle("Cor do texto de leitura") }
         item {

@@ -12,6 +12,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import com.caminhocomdeus.R
 import com.caminhocomdeus.data.Book
 import com.caminhocomdeus.ui.components.*
 import com.caminhocomdeus.ui.theme.*
@@ -37,7 +38,7 @@ fun BookScreen(
                 AppOptionCard(
                     title = "Capítulo ${item.number}",
                     body = item.title,
-                    icon = Icons.Filled.Info,
+                    iconRes = R.drawable.ic_estudos_biblicos to R.drawable.ic_estudos_biblicos_claro,
                     onClick = { selectedChapter = item.number },
                 )
             }

@@ -6,6 +6,7 @@ import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import com.caminhocomdeus.R
 import com.caminhocomdeus.ui.components.*
 import com.caminhocomdeus.ui.theme.*
 @Composable
@@ -25,7 +26,7 @@ fun HomeScreen(
         subtitle = greeting,
         actions = {
             IconButton(onClick = onSettingsClick) {
-                AppIcon(Icons.Filled.Settings, contentDescription = "Configurações")
+                AppDrawableIcon(R.drawable.ic_configuracoes, R.drawable.ic_configuracoes_claro, contentDescription = "Configurações")
             }
         },
     ) {
@@ -36,10 +37,10 @@ fun HomeScreen(
                 verseReference?.let { AppCardBody(it) }
             }
         }
-        item { AppOptionCard("Bíblia", onBibleClick, "Escolha um livro e um capítulo", Icons.Filled.List) }
-        item { AppOptionCard("Orações", onPrayersClick, "Veja as categorias", Icons.Filled.Favorite) }
-        item { AppOptionCard("Quiz", onQuizClick, "Escolha categoria e nível", Icons.Filled.Star) }
-        item { AppOptionCard("Livros", onBookClick, "O Peregrino, de John Bunyan — ler e ouvir", Icons.Filled.Info) }
-        item { AppOptionCard("Doações", onDonationsClick, "Ajude instituições confiáveis", Icons.Filled.Favorite) }
+        item { AppOptionCard("Bíblia", onBibleClick, "Escolha um livro e um capítulo", iconRes = R.drawable.ic_biblia to R.drawable.ic_biblia_claro) }
+        item { AppOptionCard("Orações", onPrayersClick, "Veja as categorias", iconRes = R.drawable.ic_oracoes to R.drawable.ic_oracoes_claro) }
+        item { AppOptionCard("Quiz", onQuizClick, "Escolha categoria e nível", iconRes = R.drawable.ic_quiz to R.drawable.ic_quiz_claro) }
+        item { AppOptionCard("Livros", onBookClick, "O Peregrino, de John Bunyan — ler e ouvir", iconRes = R.drawable.ic_estudos_biblicos to R.drawable.ic_estudos_biblicos_claro) }
+        item { AppOptionCard("Doações", onDonationsClick, "Ajude instituições confiáveis", iconRes = R.drawable.ic_favoritos to R.drawable.ic_favoritos_claro) }
     }
 }
