@@ -24,6 +24,7 @@ import com.caminhocomdeus.data.BibleRepository
 import com.caminhocomdeus.data.BookRepository
 import com.caminhocomdeus.data.PrayerRepository
 import com.caminhocomdeus.ui.book.BookScreen
+import com.caminhocomdeus.ui.donations.DonationsScreen
 import com.caminhocomdeus.ui.theme.ReadingTextColor
 import com.caminhocomdeus.ui.welcome.WelcomeScreen
 import androidx.compose.foundation.layout.Box
@@ -110,6 +111,9 @@ fun CaminhoComDeusApp() {
                     },
                     onBookClick = {
                         navController.navigate("book")
+                    },
+                    onDonationsClick = {
+                        navController.navigate("donations")
                     },
                     onSettingsClick = {
                         navController.navigate("settings")
@@ -208,6 +212,10 @@ fun CaminhoComDeusApp() {
                         navController.popBackStack()
                     }
                 )
+            }
+
+            composable("donations") {
+                DonationsScreen(onBack = { navController.popBackStack() })
             }
 
             composable("settings") {

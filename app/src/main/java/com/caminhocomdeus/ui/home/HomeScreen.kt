@@ -17,6 +17,7 @@ fun HomeScreen(
     onPrayersClick: () -> Unit = {},
     onQuizClick: () -> Unit = {},
     onBookClick: () -> Unit = {},
+    onDonationsClick: () -> Unit = {},
     onSettingsClick: () -> Unit = {},
 ) {
     AppScreen(
@@ -39,5 +40,6 @@ fun HomeScreen(
         item { AppOptionCard("Orações", onPrayersClick, "Veja as categorias", Icons.Filled.Favorite) }
         item { AppOptionCard("Quiz", onQuizClick, "Escolha categoria e nível", Icons.Filled.Star) }
         item { AppOptionCard("Livros", onBookClick, "O Peregrino, de John Bunyan — ler e ouvir", Icons.Filled.Book) }
+        item { AppOptionCard("Doações", onDonationsClick, "Ajude instituições confiáveis", Icons.Filled.VolunteerActivism) }
     }
 }
