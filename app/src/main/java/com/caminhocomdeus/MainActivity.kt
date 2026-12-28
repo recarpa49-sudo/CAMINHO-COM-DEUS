@@ -23,6 +23,7 @@ import com.caminhocomdeus.data.BibleDatabase
 import com.caminhocomdeus.data.BibleRepository
 import com.caminhocomdeus.data.BookRepository
 import com.caminhocomdeus.data.PrayerRepository
+import com.caminhocomdeus.data.StreakManager
 import com.caminhocomdeus.ui.book.BookScreen
 import com.caminhocomdeus.ui.donations.DonationsScreen
 import com.caminhocomdeus.ui.feedback.FeedbackScreen
@@ -100,7 +101,14 @@ fun CaminhoComDeusApp() {
             }
 
             composable("home") {
+                // Sequência de dias: relê o estado ao entrar/voltar
+                // para a Home (ex.: depois de ler um capítulo).
+                var streak by remember { mutableStateOf(StreakManager.state(appContext)) }
+                LaunchedEffect(Unit) { streak = StreakManager.state(appContext) }
                 HomeScreen(
+                    streakCurrent = streak.current,
+                    streakBest = streak.best,
+                    streakReadToday = streak.readToday,
                     onBibleClick = {
                         navController.navigate("bible")
                     },
@@ -151,6 +159,14 @@ fun CaminhoComDeusApp() {
                             context, it.slug, selectedChapter, bibleQuery, translation,
                         )
                     } ?: ""
+                }
+                // Sequência de dias: a leitura conta quando um capítulo
+                // da Bíblia é exibido na tela (versículos na tela), não
+                // só ao abrir o app ou a lista de livros.
+                LaunchedEffect(currentBook?.slug, selectedChapter, chapterText) {
+                    if (currentBook != null && chapterText.isNotBlank()) {
+                        StreakManager.recordReadingToday(context)
+                    }
                 }
                 BibleScreen(
                     books = bibleBooks

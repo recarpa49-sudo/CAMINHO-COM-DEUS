@@ -14,6 +14,9 @@ fun HomeScreen(
     greeting: String = "Que bom ter você aqui",
     verseText: String? = null,
     verseReference: String? = null,
+    streakCurrent: Int = 0,
+    streakBest: Int = 0,
+    streakReadToday: Boolean = false,
     onBibleClick: () -> Unit = {},
     onPrayersClick: () -> Unit = {},
     onQuizClick: () -> Unit = {},
@@ -36,6 +39,41 @@ fun HomeScreen(
                 AppChip("Versículo em destaque")
                 Text(verseText ?: "O versículo aparecerá aqui.", style = ScriptureStyle)
                 verseReference?.let { AppCardBody(it) }
+            }
+        }
+        item {
+            AppCard(variant = AppCardVariant.Filled) {
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(Spacing.sm),
+                    verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
+                ) {
+                    AppDrawableIconBadge(
+                        R.drawable.ic_desafios, R.drawable.ic_desafios_claro,
+                        contentDescription = "Sequência de dias",
+                    )
+                    Column(verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
+                        AppCardTitle(
+                            if (streakCurrent == 1) "Sequência: 1 dia"
+                            else "Sequência: $streakCurrent dias",
+                        )
+                        AppCardBody(
+                            when {
+                                streakReadToday ->
+                                    "Você já leu hoje ✓ Continue firme na Palavra!"
+                                streakCurrent > 0 ->
+                                    "Leia um versículo hoje para manter sua sequência."
+                                else ->
+                                    "Leia um versículo hoje e comece sua sequência com Deus."
+                            },
+                        )
+                        if (streakBest > streakCurrent) {
+                            AppCardBody(
+                                if (streakBest == 1) "Recorde: 1 dia"
+                                else "Recorde: $streakBest dias",
+                            )
+                        }
+                    }
+                }
             }
         }
         item { AppOptionCard("Bíblia", onBibleClick, "Escolha um livro e um capítulo", iconRes = R.drawable.ic_biblia to R.drawable.ic_biblia_claro) }
